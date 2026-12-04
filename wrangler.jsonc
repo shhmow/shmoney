@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "shmoney",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shmoney",
+      "database_id": "REPLACE_ME",
+      "migrations_dir": "./migrations"
+    }
+  ],
+  "triggers": {
+    // 11:00, 17:00 and 22:00 UTC. Plaid's webhooks cannot reach the app behind
+    // Cloudflare Access, and institutions post new data through the day
+    // (Fidelity investments around 17:00 UTC), so one morning run is not enough.
+    "crons": ["0 11,17,22 * * *"]
+  }
+}
